@@ -1,0 +1,663 @@
+/* =====================================================
+   MODULO SUMINISTROS - ESTILO BI PRO (VERSIÓN FULL)
+   Ajustado al HTML REAL del módulo
+===================================================== */
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.mod-activos {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    color: #2c3e50;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* ===== TITULOS ===== */
+.mod-activos h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #1f2d3d;
+    font-weight: 700;
+}
+
+.mod-activos h2 {
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+    color: #1f2d3d;
+    font-weight: 700;
+}
+
+/* ===== CARD GENERAL ===== */
+.mod-activos .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    border: 1px solid #edf1f5;
+    
+}
+
+/* ===== TOOLBAR SUPERIOR ===== */
+.mod-activos .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    border: 1px solid #edf1f5;
+}
+
+.mod-activos .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ===== INPUT BUSCADOR ===== */
+.mod-activos #buscadorSuministro {
+    min-width: 280px;
+    max-width: 420px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #d8e1ea;
+    font-size: 0.95rem;
+    background: #fff;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.mod-activos #buscadorSuministro:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.12);
+}
+
+/* ===== CHECKBOX INLINE ===== */
+.mod-activos .check-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #445566;
+    font-weight: 600;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5edf5;
+}
+
+.mod-activos .check-inline input[type="checkbox"] {
+    accent-color: #e74c3c;
+    width: 16px;
+    height: 16px;
+}
+
+/* ===== BOTONES GENERALES ===== */
+.mod-activos button,
+.mod-activos .btn {
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    font-weight: 600;
+    padding: 11px 18px;
+}
+
+/* ===== BOTÓN NUEVO ===== */
+.mod-activos .btn-primary,
+.mod-activos #btnNuevoRegistro {
+    background: linear-gradient(135deg,  #157347, #198754);
+    color: #fff;
+}
+
+.mod-activos .btn-primary:hover,
+.mod-activos #btnNuevoRegistro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(52, 152, 219, 0.25);
+}
+
+/* ===== BOTÓN SUCCESS ===== */
+.mod-activos .btn-success {
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+    color: #fff;
+}
+
+.mod-activos .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(39, 174, 96, 0.25);
+}
+
+/* ===== BOTÓN SECONDARY ===== */
+.mod-activos .btn-secondary {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: #fff;
+}
+
+.mod-activos .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(127, 140, 141, 0.25);
+}
+
+/* ===== FORMULARIOS ===== */
+.mod-activos form {
+    margin-top: 8px;
+}
+
+.mod-activos .form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.mod-activos .campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.mod-activos .campo label {
+    font-weight: 600;
+    margin-bottom: 7px;
+    font-size: 0.9rem;
+    color: #445566;
+}
+
+.mod-activos input,
+.mod-activos select,
+.mod-activos textarea {
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid #dfe6ee;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    background: #fff;
+    outline: none;
+}
+
+.mod-activos input:focus,
+.mod-activos select:focus,
+.mod-activos textarea:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.12);
+}
+
+.mod-activos textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.mod-activos .campo-boton {
+    display: flex;
+    align-items: end;
+}
+
+.mod-activos .actions-form {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+}
+
+.mod-activos .actions-form button {
+    flex: 1;
+    min-height: 44px;
+}
+
+/* ===== CARD ESPECÍFICA TABLA ===== */
+.mod-activos .tabla-card {
+    padding: 5px;
+    overflow: hidden;
+}
+
+/* ===== CONTENEDOR TABLA ===== */
+.mod-activos .tabla-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 14px;
+    border: 1px solid #e8eef5;
+    background: #fff;
+    display: block;
+}
+
+/* ===== SCROLL HORIZONTAL ELEGANTE ===== */
+.mod-activos .tabla-wrap::-webkit-scrollbar {
+    height: 10px;
+}
+
+.mod-activos .tabla-wrap::-webkit-scrollbar-track {
+    background: #eef2f7;
+    border-radius: 10px;
+}
+
+.mod-activos .tabla-wrap::-webkit-scrollbar-thumb {
+    background: #c1cad4;
+    border-radius: 10px;
+}
+
+.mod-activos .tabla-wrap::-webkit-scrollbar-thumb:hover {
+    background: #9aa7b4;
+}
+
+/* ===== TABLA PRINCIPAL ===== */
+.mod-activos #tablaSuministros {
+    width: 100%;
+    min-width: 1000px; /* evita que se salga pero mantiene proporción */
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    table-layout: auto;
+}
+
+/* ===== ENCABEZADO ===== */
+.mod-activos #tablaSuministros thead th {
+    background: linear-gradient(135deg, #157347, #198754);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 14px 12px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.mod-activos #tablaSuministros thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.mod-activos #tablaSuministros thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* ===== CELDAS ===== */
+.mod-activos #tablaSuministros td {
+    padding: 13px 12px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #edf2f7;
+    color: #2c3e50;
+    vertical-align: middle;
+}
+
+/* ===== FILAS ===== */
+.mod-activos #tablaSuministros tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.mod-activos #tablaSuministros tbody tr:hover {
+    background: #eef6ff;
+    transition: background 0.2s ease;
+}
+
+.mod-activos #tablaSuministros tbody tr.stock-alerta {
+    background: #fff5f5 !important;
+}
+
+.mod-activos #tablaSuministros tbody tr.stock-alerta:hover {
+    background: #ffe9e9 !important;
+}
+
+/* ===== ANCHOS RECOMENDADOS POR COLUMNA ===== */
+.mod-activos #tablaSuministros th:nth-child(1),
+.mod-activos #tablaSuministros td:nth-child(1) {
+    width: 70px;
+    white-space: nowrap;
+}
+
+.mod-activos #tablaSuministros th:nth-child(2),
+.mod-activos #tablaSuministros td:nth-child(2) {
+    min-width: 220px;
+}
+
+.mod-activos #tablaSuministros th:nth-child(3),
+.mod-activos #tablaSuministros td:nth-child(3),
+.mod-activos #tablaSuministros th:nth-child(4),
+.mod-activos #tablaSuministros td:nth-child(4) {
+    width: 130px;
+    white-space: nowrap;
+}
+
+.mod-activos #tablaSuministros th:nth-child(5),
+.mod-activos #tablaSuministros td:nth-child(5) {
+    min-width: 180px;
+}
+
+.mod-activos #tablaSuministros th:nth-child(6),
+.mod-activos #tablaSuministros td:nth-child(6) {
+    width: 140px;
+    white-space: nowrap;
+}
+
+.mod-activos #tablaSuministros th:nth-child(7),
+.mod-activos #tablaSuministros td:nth-child(7) {
+    min-width: 260px;
+}
+
+/* ===== BADGES ===== */
+.mod-activos .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.mod-activos .badge-ok {
+    background: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #c9efd9;
+}
+
+.mod-activos .badge-bajo {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+
+/* ===== ACCIONES ===== */
+.mod-activos .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.mod-activos .btn-accion {
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    min-width: 78px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.mod-activos .btn-accion:hover {
+    transform: translateY(-1px);
+}
+
+/* Movimiento */
+.mod-activos .movBtn {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.mod-activos .movBtn:hover {
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.28);
+}
+
+/* Historial */
+.mod-activos .histBtn {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.mod-activos .histBtn:hover {
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.28);
+}
+
+/* Editar */
+.mod-activos .editBtn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.mod-activos .editBtn:hover {
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.28);
+}
+
+/* Eliminar */
+.mod-activos .deleteBtn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.mod-activos .deleteBtn:hover {
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.28);
+}
+
+/* ===== MODAL ===== */
+.mod-activos .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 18px;
+}
+
+.mod-activos .modal.show {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.mod-activos .modal-content {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 88vh;
+    overflow-y: auto;
+    position: relative;
+    animation: scaleIn 0.2s ease;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.mod-activos .modal-lg {
+    max-width: 1100px;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.96);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== BOTÓN CERRAR MODAL ===== */
+.mod-activos .cerrar,
+.mod-activos .cerrarHistorial,
+.mod-activos .cerrarEditar {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #7f8c8d;
+    font-weight: bold;
+    line-height: 1;
+    transition: 0.2s ease;
+}
+
+.mod-activos .cerrar:hover,
+.mod-activos .cerrarHistorial:hover,
+.mod-activos .cerrarEditar:hover {
+    color: #e74c3c;
+    transform: scale(1.08);
+}
+
+/* ===== TABLA HISTORIAL ===== */
+.mod-activos #tablaHistorial {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+}
+
+.mod-activos #tablaHistorial thead th {
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    color: #fff;
+    padding: 12px 10px;
+    font-size: 0.85rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.mod-activos #tablaHistorial td {
+    padding: 11px 10px;
+    font-size: 0.84rem;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.mod-activos #tablaHistorial tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.mod-activos #tablaHistorial tbody tr:hover {
+    background: #eef5ff;
+}
+
+/* ===== COLORES MOVIMIENTO ===== */
+.tipo-ENTRADA {
+    color: #27ae60;
+    font-weight: 700;
+}
+
+.tipo-SALIDA {
+    color: #e74c3c;
+    font-weight: 700;
+}
+
+.tipo-AJUSTE {
+    color: #3498db;
+    font-weight: 700;
+}
+
+/* ===== TOAST CONTAINER ===== */
+.mod-activos .toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+}
+
+/* ===== ESTADO VACÍO ===== */
+.mod-activos .empty-state {
+    text-align: center;
+    padding: 32px 20px;
+    background: #fff;
+    border-radius: 14px;
+    color: #7f8c8d;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px dashed #dfe6ee;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+    .mod-activos .form-grid {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+
+    .mod-activos .actions-form {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 900px) {
+    .mod-activos .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mod-activos .toolbar-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mod-activos #buscadorSuministro {
+        max-width: 100%;
+        min-width: 100%;
+    }
+
+    .mod-activos .check-inline {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .mod-activos .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mod-activos .actions-form {
+        grid-column: auto;
+        flex-direction: column;
+    }
+
+    .mod-activos .actions-form button {
+        width: 100%;
+    }
+
+    .mod-activos #tablaSuministros {
+        min-width: 900px;
+    }
+
+    .mod-activos #tablaHistorial {
+        min-width: 800px;
+    }
+
+    .mod-activos .btn-accion {
+        min-width: auto;
+        padding: 7px 10px;
+        font-size: 0.74rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .mod-activos {
+        padding: 18px;
+    }
+
+    .mod-activos h1 {
+        font-size: 1.6rem;
+    }
+
+    .mod-activos h2 {
+        font-size: 1.15rem;
+    }
+
+    .mod-activos .card {
+        padding: 16px;
+    }
+
+    .mod-activos .toolbar {
+        padding: 14px;
+    }
+}
+

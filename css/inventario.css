@@ -1,0 +1,711 @@
+/* =========================================================
+   RESET BASE
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f3f4f6;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* =========================================================
+   BARRA SUPERIOR
+========================================================= */
+
+.barra-superior {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-success {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn:hover {
+    filter: brightness(0.95);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.svg-wrapper{
+  position: relative;
+  width:180px;
+  height:40px;
+  display:inline-block;
+}
+
+#shape{
+  stroke-width:6px;
+  fill:transparent;
+  stroke:#217346; /* verde Excel */
+  stroke-dasharray:85 400;
+  stroke-dashoffset:-220;
+  transition:1s all ease;
+}
+
+#text{
+  position:absolute;
+  top:8px;
+  width:100%;
+  text-align:center;
+}
+
+#text a{
+  color:#217346;
+  text-decoration:none;
+  font-weight:600;
+  font-family:Arial;
+}
+
+.svg-wrapper:hover #shape{
+  stroke-dasharray:50 0;
+  stroke-width:3px;
+  stroke-dashoffset:0;
+  stroke:#1e8e3e;
+}
+
+.spot{
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+}
+
+/* =========================================================
+   CONTENEDOR TABLA
+========================================================= */
+
+.tabla-contenedor {
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    overflow: auto;
+    box-shadow:
+        0 1px 3px rgba(0,0,0,0.06),
+        0 6px 12px rgba(0,0,0,0.05);
+}
+
+
+/* =========================================================
+   SCROLL PROFESIONAL
+========================================================= */
+
+.tabla-contenedor::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.tabla-contenedor::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.tabla-contenedor::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 6px;
+}
+
+.tabla-contenedor::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+/* =========================================================
+   TABLA
+========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+
+/* =========================================================
+   HEADER TABLA
+========================================================= */
+
+thead th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    padding: 10px;
+    border-bottom: 1px solid #d1d5db;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    white-space: nowrap;
+}
+/* =========================================================
+   FILA DE FILTROS
+========================================================= */
+
+.fila-filtros th{
+    background:#ffffff;
+    padding:6px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+/* INPUT FILTRO */
+
+.filtro-input{
+    width:100%;
+    padding:6px 8px;
+    font-size:12px;
+    border-radius:6px;
+    border:1px solid #d1d5db;
+    outline:none;
+    transition:all .2s ease;
+}
+
+/* hover */
+
+.filtro-input:hover{
+    border-color:#9ca3af;
+}
+
+/* focus */
+
+.filtro-input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 2px rgba(37,99,235,0.15);
+}
+
+/* placeholder */
+
+.filtro-input::placeholder{
+    color:#9ca3af;
+    font-size:11px;
+}
+/* =========================================================
+   FILAS
+========================================================= */
+
+tbody td {
+    padding: 9px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+tbody tr:hover {
+    background: #e8f0fe;
+    transition: 0.2s;
+}
+
+
+/* =========================================================
+   ACCIONES
+========================================================= */
+
+.acciones {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+}
+
+.acciones .btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acciones .btn i {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BUSCADOR GLOBAL ESTILO GOOGLE
+========================================================= */
+
+#buscadorGlobal {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.dataTables_filter {
+    position: relative;
+}
+
+.dataTables_filter input {
+    width: 400px;
+    padding: 12px 20px 12px 45px;
+    border-radius: 30px;
+    border: 1px solid #dfe1e5;
+    font-size: 15px;
+    outline: none;
+    transition: 0.25s ease;
+    background: white;
+    box-shadow: 0 1px 6px rgba(32,33,36,0.08);
+}
+
+.dataTables_filter input:hover {
+    box-shadow: 0 1px 6px rgba(32,33,36,0.18);
+}
+
+.dataTables_filter input:focus {
+    box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    border-color: transparent;
+}
+
+.dataTables_filter::before {
+    content: "🔍";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #9aa0a6;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 999;
+    backdrop-filter: blur(3px);
+}
+
+.modal-flotante {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-contenido {
+    background: white;
+    width: 600px;
+    max-width: 90%;
+    border-radius: 8px;
+    padding: 25px;
+    position: relative;
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.2),
+        0 4px 10px rgba(0,0,0,0.1);
+    animation: scaleIn 0.25s ease;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: 0.2s;
+}
+
+.close:hover {
+    color: #dc2626;
+    transform: scale(1.1);
+}
+
+.modal-contenido h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #111827;
+}
+
+.modal-body {
+    max-height: 65vh;
+    overflow: auto;
+    padding-right: 5px;
+}
+
+
+/* =========================================================
+   INPUTS MODAL
+========================================================= */
+
+.modal-body input,
+.modal-body textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+.modal-body textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.modal-body .btn {
+    margin-top: 5px;
+    width: 100%;
+}
+
+
+/* =========================================================
+   ANIMACIONES
+========================================================= */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* ===== IMPORTAR EXCEL ===== */
+.importar-box {
+    margin-top: 15px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+
+    /* oculto por defecto */
+    display: none;
+    animation: fadeInImport 0.3s ease;
+}
+
+.importar-box h4 {
+    margin-bottom: 12px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+/* INPUT FILE BONITO */
+.importar-box input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #3498db;
+    border-radius: 10px;
+    background: #f8fbff;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+.importar-box input[type="file"]:hover {
+    background: #eef6ff;
+}
+
+/* BOTÓN */
+.importar-box .btn {
+    width: 100%;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeInImport {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   COLUMNA FIJA - ACCIONES
+========================================================= */
+
+/* Fija el TH (header) */
+#tablaActivos th:last-child {
+    position: sticky;
+    right: 0;
+    background: #f9fafb;
+    z-index: 20;
+    border-left: 1px solid #d1d5db;
+}
+
+/* Fija las celdas TD */
+#tablaActivos td:last-child {
+    position: sticky;
+    right: 0;
+    background: #ffffff;
+    z-index: 15;
+    border-left: 1px solid #e5e7eb;
+}
+
+/* Hover mantiene color correcto */
+#tablaActivos tbody tr:hover td:last-child {
+    background: #e8f0fe;
+}
+
+.badge {
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* codigo del modal ver detalles  */
+
+.detalle-activo{
+
+    padding:10px;
+}
+
+.hero-activo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:20px;
+}
+
+.hero-icon{
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    background:#198754;
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:30px;
+}
+
+.acciones-detalle{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:10px;
+}
+
+.acciones-detalle .btn{
+
+    width:auto;
+
+    min-width:auto;
+
+    padding:8px 14px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+/*formato tablas se puede eliminar pruebas */
+
+table.dataTable {
+    width: 100%;
+    margin: 0 auto;
+    clear: both;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+table.dataTable thead th,
+table.dataTable thead td {
+    text-align: left;
+}
+
+table.dataTable > thead > tr > th,
+table.dataTable > thead > tr > td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+table.dataTable tbody th,
+table.dataTable tbody td {
+    padding: 8px 10px;
+}
+
+table.dataTable.display > tbody > tr > th,
+table.dataTable.display > tbody > tr > td {
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+table.dataTable.display > tbody > tr:first-child > th,
+table.dataTable.display > tbody > tr:first-child > td {
+    border-top: none;
+}
+
+table.dataTable.display > tbody > tr.odd > * {
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.023);
+}
+
+table.dataTable.display > tbody > tr:hover > * {
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.035);
+}
+
+table.dataTable thead > tr > th.sorting,
+table.dataTable thead > tr > th.sorting_asc,
+table.dataTable thead > tr > th.sorting_desc {
+    cursor: pointer;
+    position: relative;
+    padding-right: 26px;
+}
+
+table.dataTable thead > tr > th.sorting:before,
+table.dataTable thead > tr > th.sorting_asc:before,
+table.dataTable thead > tr > th.sorting_desc:before {
+    position: absolute;
+    right: 10px;
+    bottom: 50%;
+    content: "▲";
+    opacity: .125;
+}
+
+table.dataTable thead > tr > th.sorting:after,
+table.dataTable thead > tr > th.sorting_asc:after,
+table.dataTable thead > tr > th.sorting_desc:after {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    content: "▼";
+    opacity: .125;
+}
+.dataTables_wrapper {
+    position: relative;
+    clear: both;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    float: right;
+    text-align: right;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    padding: 5px;
+    margin-left: 3px;
+}
+
+.dataTables_wrapper .dataTables_length {
+    float: left;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    padding: 4px;
+}
+
+.dataTables_wrapper .dataTables_info {
+    float: left;
+    padding-top: .755em;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    float: right;
+    text-align: right;
+    padding-top: .25em;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    display: inline-block;
+    padding: .5em 1em;
+    margin-left: 2px;
+    cursor: pointer;
+}
+

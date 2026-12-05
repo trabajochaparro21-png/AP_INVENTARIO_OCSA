@@ -1,0 +1,61 @@
+body{
+    background:#f4f7f6;
+}
+
+.card{
+    border-radius:15px;
+}
+
+.titulo-actas{
+    background:linear-gradient(
+        135deg,
+        #0f5132,
+        #198754
+    );
+    color:white;
+}
+
+.table-success{
+    background:#d1e7dd !important;
+}
+
+.btn-success{
+    background:#198754;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#146c43;
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#198754;
+
+    box-shadow:
+    0 0 10px
+    rgba(25,135,84,.25);
+}
+
+.table thead{
+
+    background:#198754;
+    color:white;
+}
+
+.table{
+
+    vertical-align:middle;
+}
+
+.badge-estado{
+
+    background:#198754;
+
+    color:white;
+
+    padding:5px 10px;
+
+    border-radius:50px;
+}

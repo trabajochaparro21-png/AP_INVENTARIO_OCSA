@@ -1,0 +1,174 @@
+/* 🔒 AISLAMIENTO TOTAL DEL MODULO */
+.mod-notas {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.mod-notas * {
+    box-sizing: border-box;
+}
+
+/* ===== LAYOUT ===== */
+.mod-notas .notas-app {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* ===== SIDEBAR (AISLADO) ===== */
+.mod-notas .notas-sidebar {
+    width: 280px;
+    min-width: 260px;
+    background: linear-gradient(180deg, #1e293b, #0f172a);
+    padding: 15px;
+    border-radius: 14px;
+    color: #fff;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    position: sticky;
+    top: 90px; /* respeta topbar */
+}
+
+/* BOTÓN NUEVA */
+.mod-notas .btn-nueva {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.mod-notas .btn-nueva:hover {
+    transform: scale(1.03);
+}
+
+/* BUSCADOR */
+.mod-notas #buscar {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: none;
+    outline: none;
+}
+
+/* ===== LISTA DE NOTAS ===== */
+.mod-notas .nota-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.mod-notas .nota-item:hover {
+    transform: translateX(6px);
+    filter: brightness(1.2);
+}
+
+/* INDICADOR (opcional si lo usas) */
+.mod-notas .nota-item span {
+    display: inline-block;
+}
+
+/* ===== COLORES ===== */
+.mod-notas .color-default { background: #334155; }
+.mod-notas .color-rojo { background: #7f1d1d; }
+.mod-notas .color-azul { background: #1e3a8a; }
+.mod-notas .color-verde { background: #14532d; }
+.mod-notas .color-amarillo { background: #713f12; }
+.mod-notas .color-morado { background: #581c87; }
+
+/* ===== EDITOR ===== */
+.mod-notas .editor-container {
+    flex: 1;
+    max-width: calc(100% - 300px);
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* TITULO */
+.mod-notas #titulo {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 1.2rem;
+}
+
+/* SELECT COLOR */
+.mod-notas #colorNota {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* EDITOR QUILL */
+.mod-notas #editor {
+    min-height: 300px;
+    flex: 1;
+}
+
+/* ===== ACCIONES ===== */
+.mod-notas .acciones {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* BOTONES */
+.mod-notas .btn-guardar {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.mod-notas .btn-eliminar {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== FIX GLOBAL DEL SISTEMA ===== */
+.ocensa-main .contenido {
+    overflow: hidden;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .mod-notas .notas-app {
+        flex-direction: column;
+    }
+
+    .mod-notas .notas-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+    }
+
+    .mod-notas .editor-container {
+        max-width: 100%;
+    }
+}

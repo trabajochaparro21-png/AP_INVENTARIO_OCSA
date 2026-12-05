@@ -1,0 +1,480 @@
+/* ===========================
+   RESET / BASE
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-dark: #063f18;
+    --primary: #0b6b26;
+    --primary-light: #28a745;
+    --accent: #7dff8d;
+    --white: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: rgba(255,255,255,0.25);
+    --glass: rgba(255, 255, 255, 0.14);
+    --glass-strong: rgba(255, 255, 255, 0.18);
+    --shadow-xl: 0 25px 60px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    position: relative;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(125,255,141,0.10), transparent 25%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.08), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(40,167,69,0.10), transparent 30%),
+        linear-gradient(135deg, #042d12 0%, #0a4a1c 35%, #0f6b25 70%, #167d2e 100%);
+    color: var(--white);
+}
+
+/* ===========================
+   FONDO DECORATIVO
+=========================== */
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.22;
+    animation: floatOrb 10s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.orb-1 {
+    width: 240px;
+    height: 240px;
+    background: rgba(125,255,141,0.18);
+    top: 8%;
+    left: 8%;
+}
+
+.orb-2 {
+    width: 320px;
+    height: 320px;
+    background: rgba(255,255,255,0.08);
+    bottom: 10%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.orb-3 {
+    width: 180px;
+    height: 180px;
+    background: rgba(40,167,69,0.18);
+    top: 55%;
+    left: 18%;
+    animation-delay: 4s;
+}
+
+@keyframes floatOrb {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-14px) translateX(8px); }
+}
+
+/* ===========================
+   CONTENEDOR GENERAL
+=========================== */
+.login-page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    gap: 18px;
+}
+
+/* ===========================
+   LOGO EXTERNO / MARCA
+=========================== */
+.brand-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.brand-header-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.brand-logo-externo {
+    display: block;
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter:
+        drop-shadow(0 4px 12px rgba(0,0,0,0.25))
+        drop-shadow(0 0 8px rgba(125,255,141,0.08));
+}
+
+/* ===========================
+   TARJETA LOGIN
+=========================== */
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.10));
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 28px;
+    padding: 34px 30px 26px;
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.7s ease;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.06), transparent 35%),
+        radial-gradient(circle at top right, rgba(125,255,141,0.10), transparent 35%);
+    pointer-events: none;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===========================
+   LOGO INTERNO
+=========================== */
+.login-logo-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.login-logo-glow {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(125,255,141,0.28), rgba(125,255,141,0.05), transparent 70%);
+    filter: blur(10px);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.login-logo-circle {
+    position: relative;
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08));
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow:
+        inset 0 1px 8px rgba(255,255,255,0.12),
+        0 12px 25px rgba(0,0,0,0.20);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.login-logo-circle::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(125,255,141,0.18);
+    pointer-events: none;
+}
+
+.login-logo {
+    max-width: 64px;
+    max-height: 64px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.18));
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.65;
+    }
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.login-header {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+.login-header p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.5;
+}
+
+/* ===========================
+   ERROR BOX
+=========================== */
+.error-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 77, 77, 0.14);
+    border: 1px solid rgba(255, 120, 120, 0.25);
+    color: #ffe2e2;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    position: relative;
+    z-index: 2;
+}
+
+.error-icon {
+    font-size: 1rem;
+}
+
+/* ===========================
+   FORMULARIO
+=========================== */
+.login-form {
+    position: relative;
+    z-index: 2;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.92);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px 0 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.10);
+    color: #ffffff;
+    font-size: 0.96rem;
+    outline: none;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 1px 4px rgba(255,255,255,0.03);
+}
+
+.input-wrapper input::placeholder {
+    color: rgba(255,255,255,0.55);
+}
+
+.input-wrapper input:focus {
+    border-color: rgba(125,255,141,0.45);
+    background: rgba(255,255,255,0.14);
+    box-shadow:
+        0 0 0 4px rgba(125,255,141,0.10),
+        inset 0 1px 4px rgba(255,255,255,0.04);
+}
+
+/* ===========================
+   BOTÓN
+=========================== */
+.btn-login {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #083113;
+    background: linear-gradient(135deg, #7dff8d 0%, #44d75b 45%, #2bbf42 100%);
+    box-shadow:
+        0 12px 24px rgba(43,191,66,0.28),
+        inset 0 1px 0 rgba(255,255,255,0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 6px;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 16px 28px rgba(43,191,66,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-25deg);
+    animation: shine 3.2s infinite;
+}
+
+@keyframes shine {
+    0% { left: -120%; }
+    55% { left: 140%; }
+    100% { left: 140%; }
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.login-footer {
+    text-align: center;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-footer p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.68);
+    letter-spacing: 0.2px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+    .brand-logo-externo {
+        max-width: 260px;
+    }
+
+    .login-card {
+        max-width: 95%;
+        padding: 28px 22px 22px;
+        border-radius: 24px;
+    }
+
+    .login-header h1 {
+        font-size: 1.55rem;
+    }
+
+    .login-logo-circle {
+        width: 96px;
+        height: 96px;
+    }
+
+    .login-logo {
+        max-width: 58px;
+        max-height: 58px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .brand-header-inner {
+        padding: 8px 12px;
+        border-radius: 16px;
+    }
+
+    .brand-logo-externo {
+        max-width: 220px;
+    }
+
+    .login-card {
+        padding: 24px 18px 20px;
+        border-radius: 22px;
+    }
+
+    .login-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .login-header p {
+        font-size: 0.88rem;
+    }
+
+    .input-wrapper input,
+    .btn-login {
+        height: 50px;
+    }
+}

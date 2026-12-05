@@ -1,0 +1,245 @@
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    max-width: 900px;
+    margin: 30px auto;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* TITULOS */
+h2 {
+    margin-bottom: 20px;
+    color: #095520;
+}
+
+h3 {
+    margin: 15px 0;
+}
+
+h4 {
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   KPI BITLOCKER
+===================================================== */
+
+.bitlocker-kpis {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    flex: 1;
+    padding: 18px;
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.kpi-card span {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.kpi-card strong {
+    font-size: 26px;
+    margin-top: 5px;
+}
+
+/* COLORES KPI */
+.kpi-card.success {
+    background: linear-gradient(135deg, #198754, #28a745);
+}
+
+.kpi-card.danger {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b);
+}
+
+
+/* =====================================================
+   FORMULARIO BUSQUEDA
+===================================================== */
+
+.form-busqueda {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.form-busqueda input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.form-busqueda input:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+.btn {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background: #084298;
+}
+
+
+/* =====================================================
+   ALERTAS
+===================================================== */
+
+.alerta {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alerta.error {
+    background: #f8d7da;
+    color: #842029;
+}
+
+
+/* =====================================================
+   TABLA INFO EQUIPO
+===================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+
+/* =====================================================
+   LISTA PDF
+===================================================== */
+
+.pdf-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pdf-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.pdf-list li:hover {
+    background: #e9ecef;
+}
+
+.pdf-list a {
+    text-decoration: none;
+    color: #0d6efd;
+    font-weight: 500;
+}
+
+.pdf-list a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   BOTONES PDF
+===================================================== */
+
+.delete {
+    color: #dc3545;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.delete:hover {
+    color: #a71d2a;
+}
+
+.btn-delete-masivo {
+    display: inline-block;
+    margin-top: 12px;
+    background: #000;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-delete-masivo:hover {
+    background: #333;
+}
+
+
+/* =====================================================
+   INPUT FILE
+===================================================== */
+
+input[type="file"] {
+    display: block;
+    margin: 10px 0 15px 0;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .bitlocker-kpis {
+        flex-direction: column;
+    }
+
+    .form-busqueda {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .pdf-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+}
